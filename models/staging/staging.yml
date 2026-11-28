@@ -1,0 +1,52 @@
+version: 2
+
+models:
+
+  - name: stg_fdic_deposits
+    description: "Cleaned FDIC deposit time-series data"
+
+    columns:
+      - name: institution_id
+        data_tests:
+          - not_null
+
+      - name: branch_id
+        data_tests:
+          - not_null
+
+      - name: variable_code
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - 'DEPDOM'
+                - 'DEPSUM'
+                - 'DEPSUMBR'
+                - 'ESCROW'
+                - 'INSBRDD'
+                - 'INSBRTS'
+                - 'ASSET'
+
+      - name: reporting_date
+        data_tests:
+          - not_null
+
+  - name: stg_fdic_branches
+    description: "Cleaned FDIC bank branch information"
+
+    columns:
+      - name: institution_id
+        data_tests:
+          - not_null
+
+      - name: branch_id
+        data_tests:
+          - not_null
+
+      - name: institution_name
+        data_tests:
+          - not_null
+
+      - name: city
+        data_tests:
+          - not_null

@@ -1,0 +1,19 @@
+
+version: 2
+
+sources:
+  - name: fdic
+    description: "Source data from FDIC Marketplace"
+
+    database: SNOWFLAKE_CURATED_DATA_FREE
+    schema: PUBLIC_DATA_FREE
+
+    tables:
+      - name: FDIC_BRANCH_LOCATIONS_INDEX
+        description: "Bank branch location information"
+
+      - name: FDIC_SUMMARY_OF_DEPOSITS_ATTRIBUTES
+        description: "Metadata describing deposit variables"
+
+      - name: FDIC_SUMMARY_OF_DEPOSITS_TIMESERIES
+        description: "Historical bank deposit measurements"

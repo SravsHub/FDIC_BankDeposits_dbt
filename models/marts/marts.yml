@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: fct_branch_deposits
+    description: "Fact table containing bank branch deposit balances for each reporting period."
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - institution_id
+            - branch_id
+            - reporting_date
+
+    columns:
+      - name: institution_id
+        description: "Unique identifier of the financial institution."
+        data_tests:
+          - not_null
+
+      - name: branch_id
+        description: "Unique identifier of the bank branch."
+        data_tests:
+          - not_null
+
+      - name: reporting_date
+        description: "Date on which branch deposits were reported."
+        data_tests:
+          - not_null
+
+      - name: deposit_value
+        description: "Reported deposit balance for the branch."
+        data_tests:
+          - not_null
+
+  - name: agg_state_deposits
+    description: "State-level deposit aggregation for each reporting date."
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - state_code
+            - reporting_date
+    columns: 
+      - name: total_deposits
+        data_tests:
+          - not_null
+      - name: total_institutions
+        data_tests:
+          - not_null
+      - name: total_branches
+        data_tests:
+          - not_null
+
+  - name: agg_bank_deposit_growth
+    description: "Bank-level deposit growth and growth percentage by reporting period."
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - institution_id
+            - reporting_date
+
+    columns:
+      - name: institution_id
+        data_tests:
+          - not_null
+
+      - name: reporting_date
+        data_tests:
+          - not_null
+
+      - name: total_deposits
+        data_tests:
+          - not_null
